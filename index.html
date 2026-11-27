@@ -1,1 +1,210 @@
 
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#050912">
+<title>REDSENSI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#050912;color:#fff;font-family:Arial,sans-serif}
+header{padding:25px 20px;background:linear-gradient(135deg,#071426,#03060d);border-bottom:1px solid #123b65}
+.logo{font-size:29px;font-weight:900;color:#168bff;letter-spacing:2px}
+.sub{font-size:10px;color:#7796b8;letter-spacing:3px;margin-top:5px}
+main{padding:20px;max-width:600px;margin:auto}
+h2{font-size:21px}
+.muted{color:#8196ae;font-size:13px;line-height:1.5}
+.card{background:#0c1727;border:1px solid #17375b;border-radius:15px;padding:17px;margin:15px 0}
+.card h3{margin:0 0 9px;color:#45aaff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{background:#101f33;border:1px solid #1c4772;border-radius:13px;padding:18px 12px;text-align:left;color:white;min-height:105px}
+.tile b{display:block;color:#38a5ff;margin:8px 0}
+button{cursor:pointer}
+button:active{transform:scale(.98)}
+.nav{display:flex;gap:8px;overflow:auto;padding:12px 15px;background:#080f1c}
+.nav button{background:#101e30;color:#9db9d8;border:1px solid #1c3d60;border-radius:9px;padding:11px;white-space:nowrap}
+.nav button.active,.primary{background:#087bea;color:white;border:0}
+.primary{padding:14px 18px;border-radius:10px;font-weight:bold;width:100%;margin-top:12px}
+.page{display:none}
+.page.active{display:block}
+.stat{font-size:30px;font-weight:bold;color:#36a5ff}
+#touchArea{height:210px;border:2px dashed #168bff;border-radius:14px;background:#08172a;display:flex;align-items:center;justify-content:center;text-align:center;touch-action:pan-y}
+#aimArea{height:270px;position:relative;overflow:hidden;background:#071326;border:1px solid #174574;border-radius:14px;touch-action:manipulation}
+.target{position:absolute;width:48px;height:48px;border-radius:50%;background:#168bff;border:5px solid #bce7ff;box-shadow:0 0 20px #168bff}
+label{display:block;margin:14px 0 7px;color:#a9c7e8;font-size:13px}
+input,select{width:100%;padding:12px;background:#07101d;color:white;border:1px solid #24517d;border-radius:9px}
+footer{text-align:center;padding:25px;color:#56718e;font-size:11px}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">REDSENSI<span style="color:white">.</span></div>
+ <div class="sub">ULTIMATE GAMING TOOLS</div>
+</header>
+
+<div class="nav">
+ <button class="active" onclick="showPage('home',this)">INÍCIO</button>
+ <button onclick="showPage('touch',this)">TOUCH LAB</button>
+ <button onclick="showPage('aim',this)">HEADSHOT</button>
+ <button onclick="showPage('profiles',this)">PERFIS</button>
+ <button onclick="showPage('boost',this)">IPHONE BOOST</button>
+</div>
+
+<main>
+<section id="home" class="page active">
+ <div class="card">
+  <p class="muted">BEM-VINDO AO SEU PAINEL</p>
+  <h2>Domine sua precisão.</h2>
+  <p class="muted">Ferramentas de teste e treinamento para jogadores de Free Fire.</p>
+  <div class="stat">iPhone 13</div>
+  <p class="muted">Dispositivo selecionado</p>
+ </div>
+ <h2>Suas ferramentas</h2>
+ <div class="grid">
+  <button class="tile" onclick="showPage('touch')">⚡<b>TOUCH LAB</b><small>Teste de toque</small></button>
+  <button class="tile" onclick="showPage('aim')">🎯<b>HEADSHOT LAB</b><small>Treino de precisão</small></button>
+  <button class="tile" onclick="showPage('profiles')">🎮<b>SENSI PRO</b><small>Perfis de jogo</small></button>
+  <button class="tile" onclick="showPage('boost')">🚀<b>IPHONE BOOST</b><small>Diagnóstico</small></button>
+ </div>
+ <div class="card">
+  <h3>REDSENSI TIP</h3>
+  <p class="muted">Treine regularmente, mantenha o aparelho em temperatura adequada e encontre uma configuração confortável para seus movimentos.</p>
+ </div>
+</section>
+
+<section id="touch" class="page">
+ <h2>⚡ TOUCH LAB</h2>
+ <p class="muted">Teste interativo de resposta ao toque na tela.</p>
+ <div class="card">
+  <div class="stat" id="touchCount">0</div>
+  <p class="muted">Toques registrados</p>
+  <div id="touchArea">Toque aqui várias vezes<br>para iniciar o teste</div>
+  <button class="primary" onclick="resetTouch()">REINICIAR TESTE</button>
+  <p class="muted">Este teste mede interações dentro desta página. Não altera a sensibilidade física ou global do iPhone.</p>
+ </div>
+</section>
+
+<section id="aim" class="page">
+ <h2>🎯 HEADSHOT LAB</h2>
+ <p class="muted">Treine sua precisão acertando o alvo azul.</p>
+ <div class="card">
+  <div class="grid">
+   <div><div class="stat" id="score">0</div><small class="muted">PONTOS</small></div>
+   <div><div class="stat" id="time">30</div><small class="muted">SEGUNDOS</small></div>
+  </div>
+  <div id="aimArea"><p class="muted" style="text-align:center;padding:100px 10px">Pressione iniciar para jogar</p></div>
+  <button class="primary" id="startGame" onclick="startAim()">INICIAR TREINO</button>
+  <p class="muted">Treinamento independente. Não interfere no Free Fire.</p>
+ </div>
+</section>
+
+<section id="profiles" class="page">
+ <h2>🎮 SENSI PRO</h2>
+ <p class="muted">Organize seus perfis de configuração do jogo.</p>
+ <div class="card">
+  <label>Nome do perfil</label>
+  <input id="profileName" placeholder="Ex: Minha sensi de capa">
+  <label>Estilo de jogo</label>
+  <select id="profileStyle">
+   <option>Equilibrado</option>
+   <option>Agressivo</option>
+   <option>Precisão</option>
+  </select>
+  <button class="primary" onclick="saveProfile()">SALVAR PERFIL</button>
+  <div id="profileList"></div>
+ </div>
+ <p class="muted">Os perfis são anotações pessoais. Eles não modificam automaticamente as configurações do jogo.</p>
+</section>
+
+<section id="boost" class="page">
+ <h2>🚀 IPHONE BOOST</h2>
+ <p class="muted">Checklist de cuidados para jogar com estabilidade.</p>
+ <div class="card">
+  <label><input type="checkbox" style="width:auto"> Fechar aplicativos desnecessários</label>
+  <label><input type="checkbox" style="width:auto"> Verificar espaço livre</label>
+  <label><input type="checkbox" style="width:auto"> Evitar jogar com o iPhone superaquecido</label>
+  <label><input type="checkbox" style="width:auto"> Verificar atualizações do iOS</label>
+  <label><input type="checkbox" style="width:auto"> Desativar o Modo Pouca Energia durante o jogo, se estiver limitando o desempenho</label>
+ </div>
+ <div class="card">
+  <h3>Diagnóstico</h3>
+  <p class="muted">O REDSENSI não altera processador, memória, FPS ou temperatura por software. Use este checklist para cuidar do aparelho.</p>
+ </div>
+</section>
+</main>
+
+<footer>REDSENSI © 2026<br>PRECISION • TRAINING • PERFORMANCE</footer>
+
+<script>
+function showPage(id,btn){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
+ if(btn)btn.classList.add('active');
+}
+let touches=0;
+document.getElementById('touchArea').addEventListener('pointerdown',()=>{
+ touches++;
+ document.getElementById('touchCount').textContent=touches;
+});
+function resetTouch(){
+ touches=0;
+ document.getElementById('touchCount').textContent=0;
+}
+let score=0,seconds=30,gameTimer=null;
+function startAim(){
+ clearInterval(gameTimer);
+ score=0;seconds=30;
+ document.getElementById('score').textContent=score;
+ document.getElementById('time').textContent=seconds;
+ const area=document.getElementById('aimArea');
+ area.innerHTML='';
+ function moveTarget(){
+  const target=document.createElement('button');
+  target.className='target';
+  target.style.left=Math.random()*(area.clientWidth-50)+'px';
+  target.style.top=Math.random()*(area.clientHeight-50)+'px';
+  target.setAttribute('aria-label','Acertar alvo');
+  target.onclick=()=>{
+   score++;
+   document.getElementById('score').textContent=score;
+   moveTarget();
+  };
+  area.innerHTML='';
+  area.appendChild(target);
+ }
+ moveTarget();
+ gameTimer=setInterval(()=>{
+  seconds--;
+  document.getElementById('time').textContent=seconds;
+  if(seconds<=0){
+   clearInterval(gameTimer);
+   area.innerHTML='<p style="text-align:center;padding:90px 10px;color:#48adff">Treino concluído! Pontos: '+score+'</p>';
+  }
+ },1000);
+}
+function saveProfile(){
+ const name=document.getElementById('profileName').value.trim();
+ if(!name){alert('Digite um nome para o perfil');return;}
+ const style=document.getElementById('profileStyle').value;
+ const list=JSON.parse(localStorage.getItem('redsensiProfiles')||'[]');
+ list.push({name,style});
+ localStorage.setItem('redsensiProfiles',JSON.stringify(list));
+ document.getElementById('profileName').value='';
+ renderProfiles();
+}
+function renderProfiles(){
+ const list=JSON.parse(localStorage.getItem('redsensiProfiles')||'[]');
+ document.getElementById('profileList').innerHTML=list.map(p=>
+ '<div class="card"><b style="color:#42aaff">'+escapeText(p.name)+'</b><p class="muted">'+escapeText(p.style)+'</p></div>'
+ ).join('');
+}
+function escapeText(s){
+ const d=document.createElement('div');d.textContent=s;return d.innerHTML;
+}
+renderProfiles();
+</script>
+</body>
+</html>
+
